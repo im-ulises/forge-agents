@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Forge Chat">
+  <title>Forge Chat</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="login-card" autocomplete="on">
+      <svg class="mark" viewBox="0 0 192 192" aria-hidden="true"><path d="M52 44h88v22H78v24h50v22H78v36H52z" fill="currentColor"/><circle cx="142" cy="140" r="13" fill="var(--ember)"/></svg>
+      <h1>Forge Chat</h1>
+      <p class="muted">Acceso del propietario.</p>
+      <label class="sr-only" for="password">Contraseña</label>
+      <input id="password" type="password" name="password" autocomplete="current-password" placeholder="Contraseña" required>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button class="primary" type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Misiones">
+      <div class="side-top">
+        <a class="brand" href="#/" aria-label="Nueva conversación">
+          <svg class="mark" viewBox="0 0 192 192" aria-hidden="true"><path d="M52 44h88v22H78v24h50v22H78v36H52z" fill="currentColor"/><circle cx="142" cy="140" r="13" fill="var(--ember)"/></svg>
+          <span>Forge Chat</span>
+        </a>
+        <a class="new" href="#/" id="new-chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Nueva conversación
+        </a>
+        <label class="search"><span class="sr-only">Buscar misiones</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Buscar" autocomplete="off" enterkeyhint="search">
+        </label>
+      </div>
+      <nav id="mission-list" class="mission-list" aria-label="Historial"></nav>
+      <div class="side-foot">
+        <button id="logout" class="ghost" type="button">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <section class="main" aria-label="Conversación">
+      <header class="top">
+        <button id="menu" class="icon-btn only-small " type="button" aria-label="Abrir historial">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <div class="title">
+          <h2 id="title">Nueva conversación</h2>
+          <p id="subtitle" class="muted"></p>
+        </div>
+        <div class="top-actions">
+        <div id="state-chip" class="state" hidden></div>
+        <button id="halt" class="danger-ghost " type="button" aria-label="Detener misión" hidden><span class="stop-glyph" aria-hidden="true"></span><span class="stop-label">Detener</span></button>
+        <button id="retry" class="ghost" type="button" hidden>Reintentar</button>
+        <button id="roadmap-open" class="icon-btn" type="button" aria-label="Roadmap de GitHub" title="Roadmap" aria-expanded="false" aria-controls="roadmap-block" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14"/><path d="M5 6h10l-2 3.5 2 3.5H5"/></svg>
+          <span id="roadmap-alert" class="alert-dot" hidden></span>
+        </button>
+        <button id="info" class="icon-btn " type="button" aria-label="Equipo, actividad y resultados" title="Equipo" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1c0-3 2.3-4.8 5.5-4.8s5.5 1.8 5.5 4.8v1"/><path d="M16.5 5.5a3 3 0 0 1 0 5.8M17.5 14c2 .4 3.2 1.8 3.2 4v1"/></svg>
+        </button>
+        </div>
+      </header>
+
+      <div id="thread" class="thread" tabindex="-1">
+        <div id="thread-inner" class="thread-inner"></div>
+      </div>
+
+      <div class="composer-wrap">
+        <button id="jump" class="jump" type="button" hidden aria-label="Ir al último mensaje">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13m-5-5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <form id="composer" class="composer">
+          <label class="sr-only" for="input">Mensaje</label>
+          <textarea id="input" rows="1" placeholder="Describe el trabajo" enterkeyhint="send" autocomplete="off"></textarea>
+          <div class="composer-row">
+            <label class="repo-picker" for="repository">Proyecto <select id="repository" aria-label="Repositorio de esta misión"></select></label>
+            <span id="route" class="route muted"></span>
+            <button id="send" class="send" type="submit" aria-label="Enviar" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m-5.5 5.5L12 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </form>
+        <p id="message-size" class="message-size" role="status" hidden></p>
+        <p id="notice" class="notice" role="status" hidden></p>
+      </div>
+    </section>
+
+    <aside id="panel" class="panel" aria-label="Agentes y resultados" hidden>
+      <div class="panel-head">
+        <h3>Equipo</h3>
+        <button id="panel-close" class="icon-btn only-small" type="button" aria-label="Cerrar panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="panel-body" class="panel-body" tabindex="0" aria-label="Equipo, actividad y resultados">
+      <section class="block" id="team"></section>
+      <section class="block" id="roadmap-block" aria-labelledby="roadmap-title" hidden>
+        <h4 id="roadmap-title">Roadmap de GitHub</h4>
+        <p id="roadmap-live" class="sr-only" role="status" aria-live="polite"></p>
+        <div id="roadmap"></div>
+      </section>
+      <section class="block" id="agent-config" hidden>
+        <details id="agent-config-details">
+          <summary>Modelos y skills</summary>
+          <form id="model-form" class="agent-config-form" hidden>
+            <label>Proveedor<select id="agent-provider"></select></label>
+            <label id="agent-identity-field" hidden>Agente<select id="agent-identity"></select></label>
+            <label>Modelo<select id="agent-model"></select></label>
+            <label id="agent-effort-field">Esfuerzo<select id="agent-effort"></select></label>
+            <p id="agent-model-note" class="hint" hidden></p>
+            <p id="agent-cli" class="hint"></p>
+            <button id="model-submit" class="ghost" type="submit">Guardar modelo</button>
+          </form>
+          <form id="skills-form" class="agent-config-form" hidden>
+            <label>Repositorio<select id="skill-repository"></select></label>
+            <label>Skills habilitadas <input id="skill-grants" type="text" autocomplete="off" spellcheck="false" aria-describedby="skill-help"></label>
+            <p id="skill-help" class="hint">Escribe los nombres separados por comas.</p>
+            <div id="skill-evidence" class="agent-evidence"></div>
+            <button class="ghost" type="submit">Guardar skills</button>
+          </form>
+          <p id="agent-config-status" class="hint" role="status"></p>
+        </details>
+      </section>
+      <section class="block" id="activity-block"><h4>Actividad</h4>
+        <button id="reconcile" class="ghost" type="button" hidden>Conciliar misión</button>
+        <ol id="activity" class="activity"></ol>
+      </section>
+      <section class="block" id="results-block"><h4>Resultados</h4><div id="results"></div></section>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="confirm" class="dialog">
+    <form method="dialog">
+      <h3 id="confirm-title"></h3>
+      <p id="confirm-text" class="muted"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="ghost">Cancelar</button>
+        <button value="ok" id="confirm-ok" class="primary">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="roadmap-link" class="dialog roadmap-dialog" aria-labelledby="roadmap-link-title">
+    <form id="roadmap-link-form">
+      <h3 id="roadmap-link-title">Vincular con una misión de autoridad</h3>
+      <p class="muted">Registra qué requisitos de GitHub revisaste y contra qué plan. Es solo un registro: no autoriza ni ejecuta nada.</p>
+      <p id="roadmap-link-empty" class="hint" hidden></p>
+      <label for="roadmap-authority">Misión de autoridad existente</label>
+      <select id="roadmap-authority"></select>
+      <dl id="roadmap-link-facts" class="facts"></dl>
+      <ul id="roadmap-link-warnings" class="warnings"></ul>
+      <label class="check"><input id="roadmap-ack" type="checkbox"><span id="roadmap-ack-text"></span></label>
+      <p id="roadmap-link-error" class="dialog-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="roadmap-link-cancel" class="ghost" type="button">Cancelar</button>
+        <button id="roadmap-link-submit" class="primary" type="submit" disabled>Vincular</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="delegation-retry" class="dialog" aria-labelledby="delegation-retry-title">
+    <form id="delegation-retry-form">
+      <h3 id="delegation-retry-title">Reintentar delegación</h3>
+      <p>Escribe solo la tarea pendiente y revisa la actividad antes de enviarla.</p>
+      <label for="delegation-recipient">Ejecutor</label>
+      <select id="delegation-recipient" required></select>
+      <label for="delegation-task">Tarea corregida (máximo 3.000 caracteres)</label>
+      <textarea id="delegation-task" rows="4" required></textarea>
+      <p id="delegation-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="delegation-cancel" class="ghost" type="button">Cancelar</button>
+        <button id="delegation-submit" type="submit">Enviar tarea</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

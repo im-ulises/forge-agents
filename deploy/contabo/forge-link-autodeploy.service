@@ -1,0 +1,14 @@
+[Unit]
+Description=Verified Forge Link release on Contabo
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -EsB %h/.local/lib/forge-link-autodeploy/deploy/contabo/release.py poll
+ExecStopPost=/usr/bin/python3 -EsB %h/.local/lib/forge-link-autodeploy/deploy/contabo/release.py recover
+UMask=0077
+NoNewPrivileges=true
+TimeoutStartSec=600
+TimeoutStopSec=300

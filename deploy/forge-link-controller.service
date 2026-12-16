@@ -1,0 +1,66 @@
+# Forge Link controller: production template (see docs/DEPLOYMENT.md).
+# Code: /opt/forge-link/current -> releases/<git sha> (root-owned, read-only).
+# Data: /var/lib/forge-link (forge-link:forge-link 0700): controller.json 0600, forge.sqlite3 0600.
+# Loopback only. Public access goes through Cloudflare Tunnel + Access, never a public bind.
+# The isolated trial uses a separate user unit on 127.0.0.1:18787; this template does not touch it.
+
+[Unit]
+Description=Forge Link private controller
+Documentation=file:/opt/forge-link/current/docs/DEPLOYMENT.md
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=forge-link
+Group=forge-link
+UMask=0077
+StateDirectory=forge-link
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/forge-link
+ExecStart=/opt/forge-link/current/venv/bin/python3 -s -E /opt/forge-link/current/forge_link.py server --data /var/lib/forge-link --host 127.0.0.1 --port 8787
+# SIGINT reaches the server's KeyboardInterrupt handler, which closes the socket cleanly.
+KillSignal=SIGINT
+TimeoutStopSec=20
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=forge-link-controller
+
+# Filesystem: everything read-only except the state directory.
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/forge-link
+PrivateTmp=true
+PrivateDevices=true
+ProtectProc=invisible
+ProcSubset=pid
+
+# Privileges.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+RestrictNamespaces=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+
+# Network: the controller only talks to loopback clients (cloudflared, local worker, reporter).
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

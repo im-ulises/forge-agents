@@ -1,0 +1,9 @@
+# Copy to /etc/cloudflared/config.yml on the VPS and replace TUNNEL_UUID.
+# The tunnel credentials file stays on the VPS, readable only by cloudflared's user;
+# never commit it. Cloudflare Access must protect the WHOLE hostname (docs/DEPLOYMENT.md).
+tunnel: TUNNEL_UUID
+credentials-file: /etc/cloudflared/TUNNEL_UUID.json
+ingress:
+  - hostname: forgelink.example.com
+    service: http://127.0.0.1:8787
+  - service: http_status:404

@@ -1,0 +1,51 @@
+# Forge Link online backup (see docs/DEPLOYMENT.md). Started by forge-link-backup.timer.
+# Same user as the controller (it must read the database and its -shm), no network.
+# Output: /var/lib/forge-link-backups (0700), files 0600, oldest generated copies pruned.
+# These copies are on the same disk: they protect against mistakes and corruption,
+# not against losing the VPS. Copy them off-host yourself, encrypted.
+
+[Unit]
+Description=Forge Link SQLite online backup
+Documentation=file:/opt/forge-link/current/docs/DEPLOYMENT.md
+After=forge-link-controller.service
+
+[Service]
+Type=oneshot
+User=forge-link
+Group=forge-link
+UMask=0077
+StateDirectory=forge-link forge-link-backups
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/forge-link-backups
+ExecStart=/opt/forge-link/current/venv/bin/python3 -s -E /opt/forge-link/current/scripts/backup.py backup --data /var/lib/forge-link --dest /var/lib/forge-link-backups --keep 14
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=15min
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=forge-link-backup
+
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/forge-link /var/lib/forge-link-backups
+PrivateTmp=true
+PrivateDevices=true
+PrivateNetwork=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+RestrictNamespaces=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources

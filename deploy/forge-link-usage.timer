@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Forge Link subscription usage every two minutes
+
+[Timer]
+OnStartupSec=15
+OnUnitInactiveSec=120
+AccuracySec=5
+Unit=forge-link-usage.service
+
+[Install]
+WantedBy=timers.target

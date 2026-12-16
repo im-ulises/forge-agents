@@ -1,0 +1,5 @@
+{
+  "url": "http://127.0.0.1:8787",
+  "token_file": "/home/OWNER/.config/forge-link/activity.token",
+  "state_dir": "/home/OWNER/.local/state/forge-link-activity"
+}

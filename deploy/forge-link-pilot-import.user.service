@@ -1,0 +1,38 @@
+# Forge Link pilot importer: USER unit template for the pilot owner's own systemd
+# (see docs/DEPLOYMENT.md). NOT installed, NOT enabled and NOT tested. Install it by hand
+# as ~/.config/systemd/user/forge-link-pilot-import.service after replacing the three
+# CHANGE_ME values; it is never copied to /etc/systemd/system.
+#
+# It runs as the pilot owner, who can already read the run directory: no pilot ACL,
+# group or repository change is needed or allowed. The importer only opens allowlisted
+# files under --run-dir read-only and never writes there (scripts/import_pilot.py).
+# It talks to the controller over loopback with the reporter token only; it never
+# receives a worker credential, the admin key or anything under /var/lib/forge-link.
+#
+# Token: %h/.config/forge-link/reporter-token, owned by the pilot owner, mode 0600,
+# not a symlink (the importer refuses anything else). It never goes in this file.
+# Evidence manifest: %h/.local/state/forge-link-pilot/ (0700), outside --run-dir.
+#
+# Hardening limits: a user manager cannot apply the system units' sandbox
+# (capability bounding, IPAddress*, namespaces, ProtectSystem...). A user-unit trial with
+# those settings failed with 218/CAPABILITIES, so only settings that need no privilege
+# are used here. This unit is NOT sandboxed; its protection is the importer's own code
+# and the pilot owner's normal file permissions.
+
+[Unit]
+Description=Forge Link pilot importer (read-only, loopback)
+Documentation=file:/opt/forge-link/current/docs/DEPLOYMENT.md
+
+[Service]
+Type=simple
+UMask=0077
+WorkingDirectory=%h
+ExecStart=/opt/forge-link/current/venv/bin/python3 -s -E /opt/forge-link/current/scripts/import_pilot.py --run-dir CHANGE_ME_RUN_DIR --project CHANGE_ME_PROJECT --mission-id CHANGE_ME_MISSION --url http://127.0.0.1:8787 --token-file %h/.config/forge-link/reporter-token --evidence %h/.local/state/forge-link-pilot/CHANGE_ME_PROJECT--CHANGE_ME_MISSION.json --interval 60
+Restart=on-failure
+RestartSec=60
+# 1: configuration refused (token file, URL, paths). Restarting cannot fix it.
+RestartPreventExitStatus=1
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

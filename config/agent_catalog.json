@@ -1,0 +1,466 @@
+{
+ "generated_at": "2026-11-19T06:21:48+00:00",
+ "cli_versions": {
+  "claude": "2.1.309 (Claude Code)",
+  "codex": "codex-cli 0.166.0",
+  "grok": "cursor-agent 2026.11.17-f532c45"
+ },
+ "providers": {
+  "claude": {
+   "efforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+   ],
+   "models": [
+    {
+     "id": "fable",
+     "label": "Fable (alias: último de la familia)",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "source": "claude --help",
+     "canary": {
+      "observed": [],
+      "unavailable": "model_requires_usage_credits",
+      "source": "claude API error",
+      "effort": "low",
+      "at": "2026-11-19T06:21:55+00:00"
+     }
+    },
+    {
+     "id": "opus",
+     "label": "Opus (alias: último de la familia)",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "source": "claude --help",
+     "canary": {
+      "observed": [
+       "claude-opus-5-5"
+      ],
+      "source": "claude modelUsage (API response)",
+      "effort": "low",
+      "at": "2026-11-19T06:19:30+00:00"
+     }
+    },
+    {
+     "id": "sonnet",
+     "label": "Sonnet (alias: último de la familia)",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "source": "claude --help",
+     "canary": {
+      "observed": [
+       "claude-sonnet-5-5"
+      ],
+      "source": "claude modelUsage (API response)",
+      "effort": "low",
+      "at": "2026-11-19T06:19:39+00:00"
+     }
+    }
+   ],
+   "recommended": {
+    "model": "opus",
+    "effort": "high"
+   }
+  },
+  "codex": {
+   "efforts": [
+    "high",
+    "low",
+    "max",
+    "medium",
+    "ultra",
+    "xhigh"
+   ],
+   "models": [
+    {
+     "id": "gpt-6.2-sol",
+     "label": "GPT-6.2-Sol",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+     ],
+     "default_effort": "low",
+     "source": "codex debug models",
+     "canary": {
+      "observed": [
+       "gpt-6.2-sol"
+      ],
+      "source": "codex rollout turn_context (client record)",
+      "effort": "low",
+      "at": "2026-11-19T06:19:48+00:00"
+     }
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "label": "GPT-6.2-Astra",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+     ],
+     "default_effort": "low",
+     "source": "codex debug models",
+     "canary": {
+      "observed": [
+       "gpt-6.2-astra"
+      ],
+      "source": "codex rollout turn_context (client record)",
+      "effort": "low",
+      "at": "2026-11-19T06:20:01+00:00"
+     }
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "label": "GPT-6.1 Terra",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+     ],
+     "default_effort": "low",
+     "source": "codex debug models",
+     "canary": {
+      "observed": [
+       "gpt-6.1-terra"
+      ],
+      "source": "codex rollout turn_context (client record)",
+      "effort": "low",
+      "at": "2026-11-19T06:20:14+00:00"
+     }
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "label": "GPT-6.1-Sol",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+     ],
+     "default_effort": "low",
+     "source": "codex debug models",
+     "canary": {
+      "observed": [
+       "gpt-6.1-sol"
+      ],
+      "source": "codex rollout turn_context (client record)",
+      "effort": "low",
+      "at": "2026-11-19T06:20:24+00:00"
+     }
+    },
+    {
+     "id": "gpt-6-astra",
+     "label": "GPT-6-Astra",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+     ],
+     "default_effort": "low",
+     "source": "codex debug models",
+     "canary": {
+      "observed": [
+       "gpt-6-astra"
+      ],
+      "source": "codex rollout turn_context (client record)",
+      "effort": "low",
+      "at": "2026-11-19T06:20:32+00:00"
+     }
+    },
+    {
+     "id": "gpt-6-sol",
+     "label": "GPT-6-Sol",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+     ],
+     "default_effort": "medium",
+     "source": "codex debug models",
+     "canary": {
+      "observed": [
+       "gpt-6-sol"
+      ],
+      "source": "codex rollout turn_context (client record)",
+      "effort": "low",
+      "at": "2026-11-19T06:20:40+00:00"
+     }
+    },
+    {
+     "id": "gpt-6-luna",
+     "label": "GPT-6-Luna",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "default_effort": "medium",
+     "source": "codex debug models",
+     "canary": {
+      "observed": [
+       "gpt-6-luna"
+      ],
+      "source": "codex rollout turn_context (client record)",
+      "effort": "low",
+      "at": "2026-11-19T06:20:50+00:00"
+     }
+    },
+    {
+     "id": "gpt-5.6-sol",
+     "label": "GPT-5.6-Sol",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+     ],
+     "default_effort": "low",
+     "source": "codex debug models",
+     "canary": {
+      "observed": [
+       "gpt-5.6-sol"
+      ],
+      "source": "codex rollout turn_context (client record)",
+      "effort": "low",
+      "at": "2026-11-19T06:20:58+00:00"
+     }
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "label": "GPT-5.6-Terra",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+     ],
+     "default_effort": "medium",
+     "source": "codex debug models",
+     "canary": {
+      "observed": [
+       "gpt-5.6-terra"
+      ],
+      "source": "codex rollout turn_context (client record)",
+      "effort": "low",
+      "at": "2026-11-19T06:21:07+00:00"
+     }
+    },
+    {
+     "id": "gpt-5.6-luna",
+     "label": "GPT-5.6-Luna",
+     "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "default_effort": "medium",
+     "source": "codex debug models",
+     "canary": {
+      "observed": [
+       "gpt-5.6-luna"
+      ],
+      "source": "codex rollout turn_context (client record)",
+      "effort": "low",
+      "at": "2026-11-19T06:21:13+00:00"
+     }
+    }
+   ],
+   "recommended": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  "grok": {
+   "efforts": [],
+   "models": [
+    {
+     "id": "cursor-grok-4.5-high",
+     "label": "Grok 4.5",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.5-high-fast",
+     "label": "Grok 4.5 Fast",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "grok-4.7-low",
+     "label": "Grok 4.7  Low",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "grok-4.7-low-fast",
+     "label": "Grok 4.7  Low Fast",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "grok-4.7-medium",
+     "label": "Grok 4.7  Medium",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "grok-4.7-medium-fast",
+     "label": "Grok 4.7  Medium Fast",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "grok-4.7-high",
+     "label": "Grok 4.7  High",
+     "efforts": [],
+     "source": "cursor-agent --list-models",
+     "canary": {
+      "observed": [],
+      "source": "cursor-agent reports no model",
+      "answered": true,
+      "effort": null,
+      "at": "2026-11-19T06:21:26+00:00"
+     }
+    },
+    {
+     "id": "grok-4.7-high-fast",
+     "label": "Grok 4.7  High Fast",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "grok-4.7-xhigh",
+     "label": "Grok 4.7  Extra High",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "grok-4.7-xhigh-fast",
+     "label": "Grok 4.7  Extra High Fast",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.6-low",
+     "label": "Grok 4.6 Low",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.6-low-fast",
+     "label": "Grok 4.6 Low Fast",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.6-medium",
+     "label": "Grok 4.6 Medium",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.6-medium-fast",
+     "label": "Grok 4.6 Medium Fast",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.6-high",
+     "label": "Grok 4.6",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.6-high-fast",
+     "label": "Grok 4.6 Fast",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.6-xhigh",
+     "label": "Grok 4.6 Extra High",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.6-xhigh-fast",
+     "label": "Grok 4.6 Extra High Fast",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.5-low",
+     "label": "Grok 4.5 Low",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.5-low-fast",
+     "label": "Grok 4.5 Low Fast",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.5-medium",
+     "label": "Grok 4.5 Medium",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    },
+    {
+     "id": "cursor-grok-4.5-medium-fast",
+     "label": "Grok 4.5 Medium Fast",
+     "efforts": [],
+     "source": "cursor-agent --list-models"
+    }
+   ],
+   "recommended": {
+    "model": "grok-4.7-high",
+    "effort": null
+   }
+  }
+ }
+}

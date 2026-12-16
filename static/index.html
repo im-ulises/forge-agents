@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark"><meta name="theme-color" content="#0c0c0e"><meta name="theme-color" content="#111311">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Forge Link">
+  <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <title>Forge Link — desarrollo con IA</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<section id="login" class="login-shell">
+  <div class="login-card"><div class="brand"><span class="brand-mark">F<span>↗</span></span><span>forge<span class="brand-light"> / link</span></span></div>
+    <span class="eyebrow">TU TALLER, CONECTADO</span><h1>Dos máquinas.<br>Un solo lugar.</h1>
+    <p>Envía cada trabajo al equipo adecuado.<br>Tu VPS y tu PC, trabajando juntos.</p>
+    <form id="login-form"><label for="access-key">Clave de administración</label><input id="access-key" name="token" type="password" required autocomplete="current-password" placeholder="Tu clave del controlador"><button class="primary wide" type="submit">Entrar al taller <span>↗</span></button><p id="login-error" role="alert" class="error"></p></form>
+    <div class="private-note"><span class="dot"></span> Panel privado · conexión autenticada</div>
+  </div><div class="login-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="network-label">VPS <span>↔</span> PC</div><div class="art-caption">HECHO PARA CREAR.</div></div>
+</section>
+<div id="app" class="app-shell" hidden>
+  <aside class="sidebar"><div class="brand"><span class="brand-mark">F<span>↗</span></span><span>forge<span class="brand-light"> / link</span></span></div><div class="workspace-tag">WORKSPACE / PERSONAL</div>
+    <nav aria-label="Principal"><button data-view="jobs" class="nav-item active"><span>◫</span> Centro de trabajo <b id="nav-count">0</b></button><button data-view="subscriptions" class="nav-item"><span>◔</span> Suscripciones</button><button data-view="agents" class="nav-item"><span>◎</span> Agentes IA</button><button data-view="nodes" class="nav-item"><span>⌘</span> Mis equipos</button><button data-view="setup" class="nav-item"><span>↗</span> Conectar equipo</button></nav>
+    <div class="sidebar-bottom"><div class="connection"><span class="dot" id="connection-dot"></span><span id="connection-text">Controlador conectado</span></div><button id="logout" class="quiet">Cerrar sesión ↗</button><small>FORGE LINK <span>v0.3</span></small></div>
+  </aside>
+  <main><header class="topbar">
+    <span class="desktop-breadcrumb">Mi taller <span class="slash">/</span> <span id="breadcrumb">Centro de trabajo</span></span>
+    <div class="mobile-topbar">
+      <button class="mobile-icon-button mobile-back" id="mobile-back" type="button" data-view="nodes" aria-label="Volver a equipos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <span class="mobile-wordmark">forge<span>link</span></span>
+      <span class="mobile-connection" id="mobile-connection"><span class="mobile-status-dot"></span><span id="mobile-connection-status">Conectando</span></span>
+    </div>
+    <span class="topbar-right"><span class="dot"></span> RED PRIVADA</span>
+    <button class="mobile-icon-button mobile-settings" type="button" id="mobile-settings" data-view="setup" aria-label="Ajustes y configuración"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></button>
+  </header>
+    <section class="page-heading"><div><div class="eyebrow" id="page-eyebrow">CONTROL DE OPERACIONES</div><h1 id="page-title">Tu capacidad, conectada.</h1><p id="page-description">Elige una máquina y su CPU o GPU. Usa tu propio cómputo.</p></div><button class="primary" id="new-job" aria-label="Crear un nuevo trabajo">Nuevo trabajo <svg class="new-job-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button></section>
+    <div id="jobs-view" class="view"><section class="mobile-overview" aria-label="Resumen del taller">
+      <div class="mobile-overview-top"><span>ESTADO DEL TALLER</span><span class="mobile-live"><i></i> Actualizado</span></div>
+      <div class="mobile-overview-metrics"><div><strong id="mobile-running">0</strong><span>Trabajos activos</span></div><div><strong id="mobile-online">0</strong><span>Equipos en línea</span></div></div>
+      <p id="mobile-overview-note">Estado de tus máquinas y trabajos.</p>
+    </section><section id="node-cards" class="node-grid" aria-label="Equipos conectados"></section>
+      <section class="work-section"><div class="section-heading"><div><h2>Trabajos <span id="total-jobs" class="count">0</span></h2><p>Una cola compartida. Un destino para cada idea.</p></div><div class="filter-tabs" aria-label="Filtrar trabajos"><button class="selected" data-filter="all">Todos</button><button data-filter="active">Activos</button><button data-filter="done">Terminados</button></div></div>
+        <div class="job-table"><div class="table-head"><span>TRABAJO</span><span>DESTINO</span><span>ESTADO</span><span>CREADO</span><span></span></div><div id="job-rows"></div></div><p class="table-note">Se muestran los últimos 200 trabajos. Los resultados también quedan en el equipo que los ejecutó.</p>
+      </section><div class="routing-note"><span class="routing-icon">⇄</span><div><strong>Tu CPU. Tu GPU. Tu capacidad.</strong><p>Selecciona procesador o GPU NVIDIA. En automático, el trabajo espera a un equipo con la herramienta y el recurso elegidos. No necesita Modal.</p></div><button class="text-link" data-view="setup">Conectar equipo ↗</button></div>
+    </div>
+    <div id="subscriptions-view" class="view" hidden>
+      <div class="section-heading"><div><h2>Mis suscripciones</h2><p>Consumo de Claude y Codex y sesión de Grok, con los límites que cada proveedor informa realmente.</p></div><span class="usage-auto">Actualización cada 2 minutos</span></div>
+      <section id="subscription-cards" class="subscription-grid" aria-label="Uso de suscripciones" aria-live="polite"></section>
+      <section class="reset-notifications" aria-label="Avisos de restablecimiento">
+        <div class="reset-notifications-heading"><div><h2>Avisos al restablecerse</h2><p>Te avisamos cuando un proveedor confirme el cambio de una ventana informada. Lo comprobamos cada 2 minutos.</p></div><button id="enable-reset-push" class="secondary" type="button" disabled>Comprobando avisos…</button></div>
+        <p id="reset-push-status" class="usage-reset" role="status">Comprobando avisos…</p>
+        <div id="subscription-reset-history" aria-live="polite"></div>
+      </section>
+      <p class="table-note">Cada barra muestra el porcentaje consumido de su ventana. El límite es el 100 % de esa ventana; el proveedor no siempre publica una cantidad fija de mensajes o tokens. Grok solo informa si la sesión está iniciada: su cuota aparece como no informada. Las fechas usan la zona horaria de tu dispositivo.</p>
+    </div>
+    <div id="agents-view" class="view" hidden>
+      <section id="mission-focus" class="mission-focus" hidden aria-label="Misión abierta desde notificación">
+        <div class="agent-section-heading"><div><h2>Misión seleccionada</h2><p>Abierta desde un aviso de ForgeLink.</p></div></div>
+        <div id="mission-focus-card" aria-live="polite"></div>
+      </section>
+      <div class="agent-section-heading"><div><h2>Cuota de suscripciones</h2><p>Consumo real por ventana de uso.</p></div><button class="text-link" data-view="subscriptions">Ver suscripciones ↗</button></div>
+      <section id="agent-subscriptions" class="subscription-grid" aria-label="Cuotas de Claude, Codex y Grok"></section>
+      <section class="agent-summary" aria-label="Resumen de misiones"><article><strong id="agent-missions-total">0</strong><span>Misiones registradas</span></article><article><strong id="agent-missions-active">0</strong><span>Trabajando</span></article><article><strong id="agent-missions-quota">0</strong><span>Esperando cuota</span></article><article><strong id="agent-missions-approval">0</strong><span>Por aprobar</span></article></section>
+      <div class="agent-section-heading mobile-agents-heading"><div><h2>Agentes</h2><p>Estado informado por Claude y Codex por separado. «Sin datos» cuando nadie lo ha informado; la cuota nunca se deduce.</p></div></div>
+      <div id="agent-status" class="agent-status-grid" aria-live="polite"></div>
+      <div class="agent-controls"><button id="agent-pause" class="quiet" type="button" disabled>Pausar agentes</button><p id="agent-controls-reason">Sin control disponible.</p></div>
+      <div class="agent-section-heading mobile-missions-heading"><div><h2>Misiones</h2><p>Estado reportado por Codex y Claude. No inicia ni controla procesos todavía.</p></div></div>
+      <div id="mission-list" class="mission-list" aria-live="polite"></div>
+      <div class="agent-section-heading mobile-activity-heading"><div><h2>Actividad reciente</h2><p>Eventos verificables recibidos por el controlador. La fuente debe configurarse en Contabo.</p></div></div>
+      <div id="agent-event-list" class="agent-event-list"></div>
+      <div class="routing-note"><span class="routing-icon">◎</span><div><strong>Observabilidad primero</strong><p>Este panel no inventa progreso ni infiere uso de tokens. Push y correo se conectarán después de integrar el emisor real y configurar credenciales de notificación.</p></div></div>
+    </div>
+    <div id="nodes-view" class="view" hidden><div id="nodes-detail" class="nodes-detail"></div><div class="routing-note"><span class="routing-icon">◎</span><div><strong>Los datos vienen de tus equipos.</strong><p>Los agentes reportan su sistema, memoria, CPU y GPU detectada. No se muestran estimaciones de hardware.</p></div></div></div>
+    <div id="setup-view" class="view" hidden><div class="mobile-settings-actions"><span>Preferencias</span><button id="mobile-logout" class="settings-signout" type="button">Cerrar sesión <span aria-hidden="true">↗</span></button></div><div class="setup-grid"><article class="setup-card"><span class="step-number">01</span><h2>El controlador vive en tu VPS.</h2><p>El panel y la cola permanecen encendidos. Publica el puerto local 8787 con Tailscale Serve y usa su dirección HTTPS privada.</p><code>tailscale serve --bg http://127.0.0.1:8787</code><p class="muted">Los dos equipos deben pertenecer a tu misma red de Tailscale. Consulta la guía del paquete para instalarlo.</p></article><article class="setup-card"><span class="step-number">02</span><h2>Conecta cada máquina.</h2><p>Crea una credencial independiente y descarga su configuración. En ese equipo, ejecuta el agente con Python 3.11 o posterior.</p><button class="secondary" id="pair-node">Agregar equipo ＋</button><code>python forge_link.py worker --config equipo.json</code></article><article class="setup-card"><span class="step-number">03</span><h2>Envía un primer trabajo.</h2><p>Prueba “Información del equipo”. Luego puedes ejecutar Python o habilitar perfiles con tus propios comandos: Blender, herramientas de agentes o scripts locales.</p><button class="text-link" id="test-job">Crear trabajo de prueba ↗</button><p class="muted">Cada trabajo corre con los permisos del usuario del agente. Los programas y modelos se instalan por separado en cada máquina.</p></article><article class="setup-card"><span class="step-number">04</span><h2>Listo para conectar Beta.</h2><p>La API permite que un agente cree trabajos y consulte sus resultados. Usa la clave de administrador en el encabezado Authorization.</p><code>POST /api/jobs<br>GET /api/jobs/{id}<br>Authorization: Bearer &lt;clave&gt;</code><p class="muted">Esta versión no incluye integración automática con Beta ni inicio de sesión en proveedores de IA.</p></article></div></div>
+    <footer><span>Una red de herramientas. Más posibilidades.</span><span>FORGE / LINK</span></footer>
+  </main>
+  <nav class="mobile-tabbar" aria-label="Navegación principal">
+    <button class="mobile-tab active" type="button" data-view="jobs" aria-current="page" aria-label="Inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span>
+    </button>
+    <button class="mobile-tab" type="button" data-view="agents" data-also="subscriptions" aria-label="Misiones">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Misiones</span>
+    </button>
+    <button class="mobile-tab" type="button" data-view="nodes" aria-label="Equipos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M9 21h6m-3-4v4m-5-8h10"/></svg><span>Equipos</span>
+    </button>
+  </nav>
+</div>
+<dialog id="job-dialog"><form id="job-form"><div class="dialog-header"><div><span class="eyebrow">DE LA IDEA A LA EJECUCIÓN</span><h2>Nuevo trabajo</h2></div><button type="button" data-close="job-dialog" class="icon-button" aria-label="Cerrar">×</button></div><label for="job-title">Nombre del trabajo</label><input id="job-title" required maxlength="120" placeholder="¿Qué quieres poner en marcha?"><div class="form-grid"><div><label for="job-target">Destino</label><select id="job-target"><option value="">Automático · según herramienta</option></select></div><div><label for="job-type">Herramienta</label><select id="job-type"></select></div></div><label for="job-compute">Recurso de cómputo</label><select id="job-compute"><option value="cpu">CPU · procesador</option><option value="gpu">GPU NVIDIA · CUDA</option></select><p id="compute-hint" class="form-hint"></p><p id="job-routing" class="form-hint"></p><div id="code-field" hidden><div class="code-heading"><label for="job-code">Código Python</label><button type="button" class="text-link" id="compute-example">Insertar prueba CPU/GPU ↗</button></div><textarea id="job-code" rows="8" spellcheck="false">import platform
+print("Hola desde", platform.node())</textarea><p class="form-hint">Se ejecuta en la máquina elegida, con los permisos de su agente.</p></div><div id="payload-field" hidden><label for="job-payload">Datos para el perfil · JSON</label><textarea id="job-payload" rows="5" spellcheck="false">{}</textarea><p class="form-hint">El perfil recibe FORGE_PAYLOAD_PATH con la ruta del JSON.</p></div><label for="job-timeout">Duración máxima · segundos</label><input id="job-timeout" type="number" min="1" max="86400" value="600" required><p id="job-error" role="alert" class="error"></p><div class="dialog-footer"><button type="button" class="quiet" data-close="job-dialog">Cancelar</button><button type="submit" class="primary">Enviar a la cola ↗</button></div></form></dialog>
+<dialog id="node-dialog"><form id="node-form"><div class="dialog-header"><div><span class="eyebrow">AMPLÍA TU TALLER</span><h2>Conectar equipo</h2></div><button type="button" data-close="node-dialog" class="icon-button" aria-label="Cerrar">×</button></div><label for="node-name">Nombre</label><input id="node-name" required maxlength="80" placeholder="Mi PC · RTX 4080"><label for="node-kind">Tipo de equipo</label><select id="node-kind"><option value="pc">Computadora local</option><option value="vps">VPS / servidor</option></select><label for="node-url">Dirección del controlador</label><input id="node-url" required type="url" placeholder="https://tu-vps.tu-red.ts.net"><p class="form-hint">Usa la dirección HTTPS de Tailscale Serve para equipos remotos.</p><label class="check-label"><input id="node-python" type="checkbox"> Permitir trabajos de Python</label><p class="form-hint">Desactivado por defecto: permite ejecutar código arbitrario en ese equipo con la clave de administración.</p><label for="node-profiles">Perfiles adicionales · opcional</label><input id="node-profiles" placeholder="blender, comfyui, agente"><p class="form-hint">Solo se habilitan cuando configures su comando en el archivo del agente. Separados por coma.</p><p id="node-error" role="alert" class="error"></p><div class="dialog-footer"><button type="button" class="quiet" data-close="node-dialog">Cancelar</button><button type="submit" class="primary">Crear configuración ↗</button></div></form></dialog>
+<dialog id="paired-dialog"><div class="dialog-header"><div><span class="eyebrow">UN EQUIPO MÁS EN TU RED</span><h2 id="paired-title">Configuración lista</h2></div><button data-close="paired-dialog" class="icon-button" aria-label="Cerrar">×</button></div><p>La configuración contiene la credencial de este equipo. Guárdala en él, junto a <code>forge_link.py</code> y la carpeta <code>static</code>.</p><button id="download-config" class="primary wide">Descargar configuración ↓</button><p>Después, abre una terminal en esa carpeta y ejecuta:</p><pre id="paired-command"></pre><p class="form-hint">El equipo aparecerá conectado cuando el agente arranque. La configuración se muestra solo en este paso.</p></dialog>
+<dialog id="detail-dialog" class="detail-dialog"><div class="dialog-header"><div><span class="eyebrow" id="detail-type"></span><h2 id="detail-title"></h2></div><button data-close="detail-dialog" class="icon-button" aria-label="Cerrar">×</button></div><div id="detail-meta" class="detail-meta"></div><p id="detail-error" class="error"></p><h3>Salida del trabajo</h3><pre id="detail-output" class="terminal"></pre><h3>Resultado</h3><pre id="detail-result"></pre><div class="dialog-footer"><button class="quiet" data-close="detail-dialog">Cerrar</button><button id="cancel-job" class="danger">Detener trabajo</button></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>

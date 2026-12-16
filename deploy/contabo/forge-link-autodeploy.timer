@@ -1,0 +1,11 @@
+[Unit]
+Description=Poll reviewed and CI-green main releases for Forge Link
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+RandomizedDelaySec=10s
+Persistent=true
+Unit=forge-link-autodeploy.service
+
+[Install]
+WantedBy=timers.target

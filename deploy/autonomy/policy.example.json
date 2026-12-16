@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "example-project": {
+      "source": "/var/lib/forge-supervisor/repos/example-project",
+      "run_root": "/var/lib/forge-supervisor/runs",
+      "approved_plan_hashes": []
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Check authorized ForgeLink missions every 45 minutes
+
+[Timer]
+OnStartupSec=2min
+OnUnitInactiveSec=45min
+AccuracySec=1min
+Unit=forge-link-supervisor.service
+
+[Install]
+WantedBy=timers.target

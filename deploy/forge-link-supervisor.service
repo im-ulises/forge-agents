@@ -1,0 +1,57 @@
+# Forge Link unattended-delivery supervisor: ONE tick (see docs/AUTONOMY.md).
+# TEMPLATE ONLY. Not installed, not enabled, not started. Activation needs the owner's
+# explicit decision AND configured activity coverage for both Codex and Claude; without
+# coverage every tick fails closed and invokes no model.
+#
+# Started by forge-link-supervisor.timer. Runs as the dedicated supervisor user that owns
+# the private config (0600), the supervisor token file (0600), the local project policy
+# (0600) and the run root (0700). Provider CLIs and their credentials live only in that
+# user's own runtime mounts declared by the approved plans; ForgeLink never receives them.
+#
+# The controller uses bubblewrap: user namespaces must remain available, so
+# RestrictNamespaces/PrivateUsers are intentionally NOT set. Network is required for
+# loopback ForgeLink and for provider inference by the sandboxed agents.
+# A long phase may run for hours; the timer never starts a second instance while this
+# one is active, and the supervisor's own lock refuses concurrent ticks.
+
+[Unit]
+Description=Forge Link unattended-delivery supervisor (one tick)
+Documentation=file:/opt/forge-link/current/docs/AUTONOMY.md
+After=network-online.target forge-link-controller.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=forge-supervisor
+Group=forge-supervisor
+UMask=0077
+WorkingDirectory=/var/lib/forge-supervisor
+ExecStart=/usr/bin/python3 -s -E /opt/forge-link/current/scripts/forge_autonomy.py supervise --config /etc/forge-link/supervisor.json
+# Exit 1 = local configuration refused; 2 = policy/blocked; 3 = ForgeLink offline;
+# 4 = lease lost / explicit recovery required. None of them retries automatically.
+SuccessExitStatus=2 3 4
+TimeoutStartSec=12h
+# SIGTERM: the controller stops its sandboxed processes and keeps phase/round on disk.
+KillSignal=SIGTERM
+TimeoutStopSec=90
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=forge-link-supervisor
+
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/forge-supervisor
+PrivateTmp=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=true
+LockPersonality=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native

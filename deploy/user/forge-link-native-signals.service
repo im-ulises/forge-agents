@@ -1,0 +1,15 @@
+[Unit]
+Description=ForgeLink local lifecycle and structured quota signals
+After=forge-link-preview.service
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 -B -s -E %h/.local/share/forge-link-autonomy/current/scripts/native_signals.py collect --config %h/.config/forge-link-autonomy/signals.json
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/forge-link-autonomy/signals
+TimeoutStartSec=90
+SuccessExitStatus=2

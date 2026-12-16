@@ -1,0 +1,11 @@
+[Unit]
+Description=Poll merged and CI-green Forge Chat static releases
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+RandomizedDelaySec=10s
+Persistent=true
+Unit=forge-chat-autodeploy.service
+
+[Install]
+WantedBy=timers.target

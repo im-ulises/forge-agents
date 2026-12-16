@@ -1,0 +1,22 @@
+{
+  "base_url": "https://forge.example.com",
+  "email": {
+    "enabled": false,
+    "host": "smtp.resend.com",
+    "port": 465,
+    "security": "ssl",
+    "username": "resend",
+    "password_file": "/var/lib/forge-link/secrets/resend-api-key",
+    "sender": "notifications@example.com",
+    "sender_name": "Forge Link",
+    "recipient": null,
+    "timeout_seconds": 20
+  },
+  "push": {
+    "enabled": false,
+    "vapid_private_key_file": "/var/lib/forge-link/secrets/vapid-private.pem",
+    "contact": "mailto:notifications@example.com",
+    "ttl_seconds": 86400,
+    "timeout_seconds": 10
+  }
+}

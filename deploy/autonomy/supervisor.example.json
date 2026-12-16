@@ -1,0 +1,8 @@
+{
+  "url": "http://127.0.0.1:8787",
+  "token_file": "/var/lib/forge-supervisor/secrets/supervisor.token",
+  "executor": "vps-main",
+  "policy_file": "/var/lib/forge-supervisor/policy.json",
+  "state_dir": "/var/lib/forge-supervisor/state",
+  "heartbeat_seconds": 60
+}

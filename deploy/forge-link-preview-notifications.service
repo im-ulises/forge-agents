@@ -1,0 +1,20 @@
+[Unit]
+Description=Forge Link preview push notifications
+After=network-online.target forge-link-preview.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/forge-link-preview/current
+ExecStart=%h/.local/share/forge-link-preview/venv/bin/python -s -E %h/.local/share/forge-link-preview/current/scripts/dispatch_notifications.py --data %h/.local/share/forge-link-preview/data --interval 15
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=35
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/forge-link-preview/data
+
+[Install]
+WantedBy=default.target

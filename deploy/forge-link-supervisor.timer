@@ -1,0 +1,16 @@
+# TEMPLATE ONLY (see docs/AUTONOMY.md). Period: 45 min by default; the owner may choose
+# 30..45 and must set the same value in ForgeLink (supervisor_interval_minutes), which the
+# supervisor enforces as a minimum spacing between ticks. The manual-inactivity threshold
+# (manual_idle_minutes, default 45) is a separate ForgeLink setting. Neither is a quota.
+
+[Unit]
+Description=Periodic Forge Link supervisor tick
+
+[Timer]
+OnBootSec=10min
+OnUnitInactiveSec=45min
+AccuracySec=1min
+Unit=forge-link-supervisor.service
+
+[Install]
+WantedBy=timers.target

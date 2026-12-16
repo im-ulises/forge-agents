@@ -1,0 +1,4 @@
+# Optional: only needed for the Web Push channel and scripts/generate_vapid.py.
+# Email (SMTP) and the outbox use the Python standard library only.
+# Install the fully pinned set instead: pip install -r requirements-notifications.lock.txt
+pywebpush==2.5.0

@@ -1,0 +1,70 @@
+# Forge Link notification dispatcher: production template (see docs/DEPLOYMENT.md and
+# docs/DEPLOYMENT.md). NOT installed, NOT enabled and NOT tested under systemd yet.
+# Same user as the controller: it owns the queue in forge.sqlite3, DATA/notifications.json
+# (0600) and DATA/secrets/ (0700, files 0600). It never runs jobs and cannot see the
+# worker's credential or work directory.
+# Outgoing TLS is allowed (SMTP 465 to the mail provider, HTTPS 443 to push services),
+# so unlike the controller there is no IPAddressDeny here.
+# Web Push needs the optional packages in this release's venv, installed beforehand by
+# hand (docs/DEPLOYMENT.md); nothing is installed when the unit starts. Without them the
+# push channel reports dependency_missing and email still works (stdlib only).
+
+[Unit]
+Description=Forge Link notification dispatcher
+Documentation=file:/opt/forge-link/current/docs/DEPLOYMENT.md
+After=network-online.target forge-link-controller.service
+Wants=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=forge-link
+Group=forge-link
+UMask=0077
+StateDirectory=forge-link
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/forge-link
+ExecStart=/opt/forge-link/current/venv/bin/python3 -s -E /opt/forge-link/current/scripts/dispatch_notifications.py --data /var/lib/forge-link --interval 30
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=40
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=forge-link-notifications
+
+# Filesystem: only the controller's state directory is writable. The worker's
+# credential and work directory are hidden.
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/forge-link
+InaccessiblePaths=-/etc/forge-link -/var/lib/forge-worker -/var/lib/forge-link-backups
+PrivateTmp=true
+PrivateDevices=true
+ProtectProc=invisible
+ProcSubset=pid
+
+# Privileges.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+RestrictNamespaces=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+
+# Network: outgoing connections to the providers (DNS + TLS). No listening socket.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

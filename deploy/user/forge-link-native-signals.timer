@@ -1,0 +1,11 @@
+[Unit]
+Description=Observe local activity and quota every minute
+
+[Timer]
+OnStartupSec=20
+OnUnitInactiveSec=60
+AccuracySec=5
+Unit=forge-link-native-signals.service
+
+[Install]
+WantedBy=timers.target

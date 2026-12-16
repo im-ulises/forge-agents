@@ -1,0 +1,60 @@
+# Forge Link VPS worker: production template (see docs/DEPLOYMENT.md).
+# Runs as forge-worker, a user distinct from the controller: jobs execute with these
+# permissions and must not be able to read /var/lib/forge-link.
+# Its configuration contains the worker's plaintext credential. It lives root-owned in
+# /etc/forge-link/worker.json (0600) and is handed over read-only through LoadCredential,
+# so a job cannot rewrite it (for example to enable python.run or add profiles).
+# In that file set "url": "http://127.0.0.1:8787" and an ABSOLUTE
+# "work_dir": "/var/lib/forge-worker/work"; the generated "./forge-work" would resolve
+# inside the read-only credentials directory.
+
+[Unit]
+Description=Forge Link VPS worker
+Documentation=file:/opt/forge-link/current/docs/DEPLOYMENT.md
+After=network.target forge-link-controller.service
+Wants=forge-link-controller.service
+
+[Service]
+Type=simple
+User=forge-worker
+Group=forge-worker
+UMask=0077
+StateDirectory=forge-worker
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/forge-worker
+# HOME is not set here: systemd takes it from the forge-worker passwd entry
+# (useradd --home-dir /var/lib/forge-worker, see docs/DEPLOYMENT.md).
+LoadCredential=worker.json:/etc/forge-link/worker.json
+ExecStart=/opt/forge-link/current/venv/bin/python3 -s -E /opt/forge-link/current/forge_link.py worker --config %d/worker.json
+Restart=on-failure
+RestartSec=5
+# 78 (EX_CONFIG): credential revoked or wrong. Restarting cannot fix it.
+RestartPreventExitStatus=78
+TimeoutStopSec=25
+KillMode=control-group
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=forge-link-worker
+
+# Jobs and profiles run arbitrary tools as this user, so this is containment, not a sandbox.
+# Profiles that need /home, devices or more writable paths must be reviewed individually.
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/forge-worker
+InaccessiblePaths=-/var/lib/forge-link -/var/lib/forge-link-backups
+PrivateTmp=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

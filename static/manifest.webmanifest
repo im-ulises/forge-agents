@@ -1,0 +1,19 @@
+{
+  "name": "Forge Link",
+  "short_name": "Forge Link",
+  "description": "Centro privado de operaciones y agentes de desarrollo",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111311",
+  "theme_color": "#111311",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

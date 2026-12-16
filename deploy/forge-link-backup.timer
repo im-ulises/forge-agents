@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Forge Link SQLite online backup
+
+[Timer]
+OnCalendar=*-*-* 03:17:00
+RandomizedDelaySec=20min
+Persistent=true
+Unit=forge-link-backup.service
+
+[Install]
+WantedBy=timers.target

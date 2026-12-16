@@ -1,0 +1,20 @@
+[Unit]
+Description=ForgeLink authorized unattended software delivery
+After=forge-link-preview.service forge-link-native-signals.service
+Wants=forge-link-native-signals.service
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 -B -s -E %h/.local/share/forge-link-autonomy/current/scripts/native_signals.py supervise --config %h/.config/forge-link-autonomy/supervisor.json --identity-file %h/.local/share/forge-link-autonomy/signals/supervisor-identity.json
+NoNewPrivileges=yes
+LockPersonality=yes
+RestrictSUIDSGID=yes
+TimeoutStartSec=12h
+TimeoutStopSec=90
+KillSignal=SIGTERM
+SuccessExitStatus=2 3 4
+# No user-manager filesystem namespaces: on this host they prevent nested bwrap.
+# Agent/verifier isolation is enforced by the trusted controller's minimal-root
+# bwrap sandbox (read-only reviewers, no network for deterministic verifiers).
+# Existing web/usage/notification service protections are left intact.

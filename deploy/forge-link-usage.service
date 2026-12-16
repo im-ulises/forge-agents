@@ -1,0 +1,16 @@
+[Unit]
+Description=Forge Link subscription usage (read-only provider queries)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/forge-link-preview/current
+ExecStart=/usr/bin/python3 -s -E %h/.local/share/forge-link-preview/current/subscription_usage.py --data %h/.local/share/forge-link-preview/data
+TimeoutStartSec=60
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/forge-link-preview/data %h/.codex
+
