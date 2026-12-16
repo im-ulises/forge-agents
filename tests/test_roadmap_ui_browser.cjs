@@ -115,6 +115,7 @@ const roadmapCalls=(calls)=>calls.filter(c=>c[1].includes('/roadmap'));
     world.preview.configured=false;
     world.sync={synced:false,error:'not_configured',message:'x',preview:{...world.preview,configured:false}};
     await openPanel(page);
+    await page.waitForFunction(()=>(document.querySelector('#roadmap')?.textContent||'').includes('GitHub no está configurado'),null,{timeout:5000});
     assert.ok((await page.textContent('#roadmap')).includes('GitHub no está configurado'));
     const sync=page.locator('#roadmap-sync');
     const box=await sync.boundingBox();
